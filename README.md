@@ -1,163 +1,134 @@
-# 🛡️ SentinelShield
-### AI/ML-Powered Cybersecurity Threat Detection Platform
+<div align="center">
 
-SentinelShield is a cybersecurity project designed to build an intelligent security monitoring platform using Python, FastAPI, Artificial Intelligence, and Machine Learning.
+# SentinelShield
 
-The goal is to develop a system that can identify suspicious activities, detect potential cyber threats, monitor security events, and provide meaningful insights through an interactive dashboard.
+### Security Event Monitoring · Secure API Foundation · Threat Detection Roadmap
 
-**Project Status:** 🚧 Under Development
+A cybersecurity platform in development, built around a modular FastAPI backend. The current implementation establishes authentication, persistent security-event records, and API foundations for future detection and analytics modules.
+
+**Project status: Under active development**
+
+</div>
 
 ---
 
-## 🎯 Project Objectives
+## Overview
 
-- Develop a secure authentication system.
-- Implement intelligent network threat detection.
-- Integrate Machine Learning models for identifying suspicious activities.
-- Monitor and record security events.
-- Generate alerts for potential threats.
-- Build an interactive cybersecurity monitoring dashboard.
+SentinelShield is being developed as a security-monitoring platform. Its current scope focuses on the backend foundation: account registration and login, protected user access, database persistence, and an API for recording security events.
 
-## 🛠️ Technology Stack
+Machine-learning threat classification and a monitoring dashboard remain planned work; they are not represented as completed features.
 
-| Component | Technology |
-|---|---|
-| Backend | Python |
-| API Framework | FastAPI |
-| Database | SQLite |
-| Password Security | Argon2 |
-| Authentication | JWT |
-| API Testing | Swagger UI |
-| Frontend | React, JavaScript, CSS (planned) |
-| Machine Learning | Scikit-learn (planned) |
+## Implemented Functionality
 
-## ✅ Implemented Features
+- FastAPI application with modular route organisation.
+- User registration and login endpoints.
+- Password hashing and verification using Argon2.
+- JWT-based authentication for protected endpoints.
+- SQLite database initialisation.
+- User, audit-log, and security-event data structures.
+- Security-event API with event type, optional source IP, severity, and description.
+- Interactive API documentation through Swagger UI.
 
-### 1. Backend Foundation
-- FastAPI application setup.
-- Modular project architecture.
-- API routing and endpoint organization.
-- Health-check endpoint.
+## API Overview
 
-### 2. Secure Authentication
-- User registration.
-- User login.
-- Password hashing using Argon2.
-- Password verification.
-- JWT-based authentication.
-- Protected user profile endpoint.
-- Duplicate username and email handling.
-
-### 3. Database Integration
-- SQLite database connection.
-- User table creation.
-- Audit log table initialization.
-- Secure password hash storage.
-
-### 4. API Documentation
-Interactive API documentation using Swagger UI.
-
-Access locally at:
-
-`http://127.0.0.1:8005/docs`
-
-## 📁 Project Structure
-
-```text
-SentinelShield/
-│
-├── app/
-│   ├── api/
-│   ├── authentication/
-│   │   ├── auth.py
-│   │   ├── passwords.py
-│   │   └── routes.py
-│   │
-│   ├── core/
-│   │   ├── security.py
-│   │   └── token.py
-│   │
-│   ├── encryption/
-│   ├── security/
-│   ├── threat_detection/
-│   │
-│   ├── database.py
-│   └── __init__.py
-│
-├── main.py
-├── requirements.txt
-├── .gitignore
-└── README.md
-```
-
-## 🔐 Authentication API Endpoints
-
-| Method | Endpoint | Description |
+| Method | Endpoint | Purpose |
 |---|---|---|
 | GET | `/` | Application status |
 | GET | `/health` | Health check |
 | POST | `/auth/register` | Register a user |
-| POST | `/auth/login` | Authenticate a user |
-| GET | `/auth/me` | Access protected user profile |
+| POST | `/auth/login` | Authenticate and obtain a token |
+| GET | `/auth/me` | Read the authenticated user's profile |
+| POST | `/security/events/` | Record a security event |
 
-## 🚀 Running the Project
+The event severity field supports `low`, `medium`, `high`, and `critical`.
 
-### 1. Clone the repository
+## Technology Stack
 
-```bash
-git clone https://github.com/Abhirami-2006/SentinelShield.git
+| Area | Technology |
+|---|---|
+| Language | Python |
+| API framework | FastAPI |
+| Database | SQLite |
+| Password hashing | Argon2 |
+| Authentication | JWT |
+| API exploration | Swagger UI |
+| Planned analytics | Scikit-learn (planned) |
+| Planned frontend | React / JavaScript (planned) |
+
+## Project Structure
+
+```text
+SentinelShield/
+├── app/
+│   ├── authentication/
+│   │   ├── auth.py
+│   │   ├── passwords.py
+│   │   └── routes.py
+│   ├── core/
+│   │   ├── security.py
+│   │   └── token.py
+│   ├── encryption/
+│   ├── threat_detection/
+│   └── database.py
+├── main.py
+├── requirements.txt
+└── .gitignore
 ```
 
-### 2. Navigate to the project
+## Run Locally
 
-```bash
-cd SentinelShield
-```
+1. Clone the repository:
 
-### 3. Create a virtual environment
+   ```bash
+   git clone https://github.com/Abhirami-2006/SentinelShield.git
+   cd SentinelShield
+   ```
 
-```bash
-python -m venv venv
-```
+2. Create and activate a virtual environment:
 
-### 4. Install dependencies
+   ```bash
+   python -m venv .venv
+   ```
 
-```bash
-pip install -r requirements.txt
-```
+   **Windows PowerShell**
+   ```powershell
+   .\.venv\Scripts\Activate.ps1
+   ```
 
-### 5. Configure the application
+3. Install dependencies:
 
-Create a local `app/core/config.py` file containing your own securely generated JWT secret key, the JWT algorithm setting, and token expiration setting.
+   ```bash
+   pip install -r requirements.txt
+   ```
 
-Do not upload this file or your secret key to GitHub.
+4. Configure the application's required secret settings locally. Use a strong, unique secret and keep configuration files containing secrets out of version control.
 
-### 6. Start the server
+5. Start the API:
 
-```bash
-python -m uvicorn main:app --reload --port 8005
-```
+   ```bash
+   python -m uvicorn main:app --reload --port 8005
+   ```
 
-Open `http://127.0.0.1:8005/docs` to explore the API.
+6. Open the interactive API documentation at `http://127.0.0.1:8005/docs`.
 
-## 🔭 Upcoming Development
+## Planned Development
 
-The following features are planned and have not yet been implemented:
+- Dataset selection, cleaning, and feature engineering for intrusion detection.
+- Machine-learning-based anomaly detection and threat classification.
+- Model evaluation using precision, recall, F1-score, and confusion matrices.
+- Explainable model outputs for analyst review.
+- Security-event search, filtering, and incident workflows.
+- React dashboard for security monitoring.
+- Automated tests and deployment configuration.
 
-- Cybersecurity dataset collection and preprocessing.
-- Machine Learning-based intrusion detection.
-- Anomaly detection using Isolation Forest.
-- Threat classification using Random Forest.
-- Explainable AI for threat predictions.
-- Risk scoring and threat severity classification.
-- Security event monitoring and incident management.
-- Controlled cyberattack simulation environment.
-- Real-time notifications using WebSockets.
-- Interactive React cybersecurity dashboard.
-- Data visualization and security analytics.
+## Security Notes
 
-## 🎯 Long-Term Vision
+- Use local environment configuration for secrets.
+- Do not commit API keys, JWT secrets, database files, or personal data.
+- This project is a development prototype, not a production security product.
 
-The long-term goal is to evolve SentinelShield into an intelligent cybersecurity monitoring platform for startups, businesses, and organizations.
+---
 
-The platform aims to combine secure authentication, AI-driven threat detection, explainable security insights, and real-time monitoring in one unified system
+<div align="center">
+An evolving cybersecurity engineering project.
+</div>
